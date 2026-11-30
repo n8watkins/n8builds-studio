@@ -121,6 +121,7 @@ export const post = defineType({
           options: { hotspot: true },
           fields: [{ name: 'alt', title: 'Alt text', type: 'string' }],
         },
+        { type: 'youtube' },
       ],
     }),
     defineField({

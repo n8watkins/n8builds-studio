@@ -122,6 +122,7 @@ export const post = defineType({
           fields: [{ name: 'alt', title: 'Alt text', type: 'string' }],
         },
         { type: 'youtube' },
+        { type: 'tweet' },
       ],
     }),
     defineField({

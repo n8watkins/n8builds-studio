@@ -166,6 +166,14 @@ export const post = defineType({
           description: 'Overrides the cover image for social link previews.',
           type: 'image',
         }),
+        defineField({
+          name: 'ogImageAsIs',
+          title: 'Use the share image as it is',
+          description:
+            'Shows the uploaded share image with no title drawn over it. Use only for an image that already says what the post is.',
+          type: 'boolean',
+          initialValue: false,
+        }),
       ],
     }),
   ],

@@ -34,6 +34,13 @@ export const youtube = defineType({
       description: 'Optional. Shown under the video.',
       type: 'string',
     }),
+    defineField({
+      name: 'autoplay',
+      title: 'Autoplay, muted and looping',
+      description: 'The video starts by itself when the reader scrolls to it, without sound, and repeats. Readers can unmute it.',
+      type: 'boolean',
+      initialValue: false,
+    }),
   ],
   preview: {
     select: { url: 'url', caption: 'caption' },

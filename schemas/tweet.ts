@@ -33,6 +33,13 @@ export const tweet = defineType({
       description: 'Optional. Shown under the card, and used as the link text if the post cannot be loaded.',
       type: 'string',
     }),
+    defineField({
+      name: 'hideMedia',
+      title: 'Hide photos and video',
+      description: 'Show only the text of the post (and of the post it quotes), with no photos, video or video poster.',
+      type: 'boolean',
+      initialValue: false,
+    }),
   ],
   preview: {
     select: { url: 'url', caption: 'caption' },

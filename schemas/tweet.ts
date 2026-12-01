@@ -28,9 +28,24 @@ export const tweet = defineType({
         }),
     }),
     defineField({
+      name: 'variant',
+      title: 'Show as',
+      description:
+        'Card is the full post. Comment is a short reaction to the block above it (for example a video): only the author and their words, and consecutive comments form one thread.',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Card', value: 'card' },
+          { title: 'Comment on the block above', value: 'comment' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'card',
+    }),
+    defineField({
       name: 'caption',
       title: 'Caption',
-      description: 'Optional. Shown under the card, and used as the link text if the post cannot be loaded.',
+      description: 'Optional. Shown under the card, and used as the link text if the post cannot be loaded. Not shown for a comment.',
       type: 'string',
     }),
     defineField({
@@ -42,9 +57,9 @@ export const tweet = defineType({
     }),
   ],
   preview: {
-    select: { url: 'url', caption: 'caption' },
-    prepare: ({ url, caption }) => ({
-      title: caption || 'X post',
+    select: { url: 'url', caption: 'caption', variant: 'variant' },
+    prepare: ({ url, caption, variant }) => ({
+      title: caption || (variant === 'comment' ? 'X comment' : 'X post'),
       subtitle: url,
     }),
   },

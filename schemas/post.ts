@@ -67,7 +67,7 @@ export const post = defineType({
     defineField({
       name: 'tags',
       title: 'Tags',
-      description: 'Free-form tags — type anything.',
+      description: 'Free-form tags: type anything.',
       type: 'array',
       of: [{ type: 'string' }],
     }),
@@ -121,6 +121,8 @@ export const post = defineType({
           options: { hotspot: true },
           fields: [{ name: 'alt', title: 'Alt text', type: 'string' }],
         },
+        { type: 'youtube' },
+        { type: 'tweet' },
       ],
     }),
     defineField({
@@ -163,6 +165,14 @@ export const post = defineType({
           title: 'Social share image',
           description: 'Overrides the cover image for social link previews.',
           type: 'image',
+        }),
+        defineField({
+          name: 'ogImageAsIs',
+          title: 'Use the share image as it is',
+          description:
+            'Shows the uploaded share image with no title drawn over it. Use only for an image that already says what the post is.',
+          type: 'boolean',
+          initialValue: false,
         }),
       ],
     }),

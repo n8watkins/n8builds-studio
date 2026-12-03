@@ -1,8 +1,7 @@
 # n8builds Studio
 
-The **Sanity Studio** (content editor) for the N8builds blog ("N8 Notions").
-A **standalone** Sanity Studio app — intentionally *not* part of the
-`n8builds-web` website repo.
+The **Sanity Studio** (content editor) for the n8builds.dev blog, "N8 Notions".
+It is a **standalone** Sanity Studio app, intentionally *not* part of the [`n8builds-web`](https://github.com/n8watkins/n8builds-web) website repo.
 
 ## What this is
 
@@ -37,7 +36,7 @@ to resolve `rxjs` named exports (`catchError`, `share`, `takeUntil`, …) under
 this is a known lag that should get patched.
 
 **Revisit the embed once Sanity bundles cleanly on Next 16** (it builds fine on
-Next 15 — which is what `portfolio-rank` runs). Until then, author here / at
+Next 15, which is what `portfolio-rank` runs). Until then, author here / at
 n8builds.sanity.studio; nothing about the live blog depends on the embed.
 
 ## Live status (the "Go live" switch)
@@ -60,3 +59,7 @@ It opens the post on n8builds.dev as it is right now, unpublished changes includ
 - The link carries a secret that lasts an hour and only a signed-in Studio user can make, so a preview link can't be guessed; nothing in a preview is cached or indexed.
 - To preview on a local copy of the site instead: `SANITY_STUDIO_PREVIEW_URL=http://localhost:3737 npm run dev`.
 - How the site checks it: `docs/SANITY.md` in n8builds-web.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

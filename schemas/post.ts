@@ -119,7 +119,20 @@ export const post = defineType({
           type: 'image',
           title: 'Image',
           options: { hotspot: true },
-          fields: [{ name: 'alt', title: 'Alt text', type: 'string' }],
+          fields: [
+            {
+              name: 'alt',
+              title: 'Alt text',
+              type: 'string',
+              description: 'Describes the image for screen readers and when it fails to load. Not shown on the page.',
+            },
+            {
+              name: 'caption',
+              title: 'Caption',
+              type: 'string',
+              description: 'Optional. A short line shown under the image. Leave empty for no caption.',
+            },
+          ],
         },
         { type: 'youtube' },
         { type: 'tweet' },

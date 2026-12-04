@@ -56,6 +56,14 @@ export const tweet = defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'hideQuote',
+      title: 'Hide the quoted post',
+      description:
+        'If this post quotes another post, leave the quoted one out of the card. Only the post itself is shown: its text, its own photos or video, and its numbers.',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
       name: 'autoplay',
       title: 'Autoplay video, muted and looping',
       description:

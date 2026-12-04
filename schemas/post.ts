@@ -139,6 +139,28 @@ export const post = defineType({
               type: 'string',
               description: 'Optional. A short line shown under the image. When empty, the alt text is shown there instead.',
             },
+            {
+              name: 'mobileImage',
+              title: 'Phone version (optional)',
+              type: 'image',
+              options: { hotspot: true },
+              description:
+                'Optional. Shown instead of the main image on screens narrower than 640px. Use it for a wide diagram that is unreadable on a phone. The alt text and caption are shared.',
+            },
+            {
+              name: 'displayWidth',
+              title: 'Display width',
+              type: 'string',
+              description: 'Optional. How wide the picture is on screens 640px and wider. On a phone it always fills the column.',
+              options: {
+                list: [
+                  { title: 'Full column (default)', value: 'full' },
+                  { title: 'Narrow, centered (for tall pictures)', value: 'narrow' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'full',
+            },
           ],
         },
         { type: 'youtube' },

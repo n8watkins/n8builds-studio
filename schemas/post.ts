@@ -78,6 +78,13 @@ export const post = defineType({
       rows: 4,
     }),
     defineField({
+      name: 'tldr',
+      title: 'TL;DR',
+      description: 'Optional short summary shown in a box above the article.',
+      type: 'text',
+      rows: 4,
+    }),
+    defineField({
       name: 'body',
       title: 'Body',
       type: 'array',

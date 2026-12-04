@@ -148,6 +148,29 @@ export const post = defineType({
                 'Optional. Shown instead of the main image on screens narrower than 640px. Use it for a wide diagram that is unreadable on a phone. The alt text and caption are shared.',
             },
             {
+              name: 'stillImage',
+              title: 'Still version (optional)',
+              type: 'image',
+              options: { hotspot: true },
+              description:
+                'Only for an animated picture (an animated SVG as the main image). Upload the finished picture as a normal still image, the same size as the animated one. Readers who turned motion off see it all the time, everyone else sees it until the picture scrolls into view. The animation then plays from its start each time the picture comes into view. Leave empty for a normal picture.',
+            },
+            {
+              name: 'stillMobileImage',
+              title: 'Still version for phones (optional)',
+              type: 'image',
+              options: { hotspot: true },
+              description:
+                'Only when the picture has both a Phone version and a Still version. The still shown on screens narrower than 640px, the same size as the phone version. If empty, phones get the animated phone version all the time.',
+              validation: (rule) =>
+                rule.custom((value, context) => {
+                  const parent = context.parent as { mobileImage?: unknown; stillImage?: unknown } | undefined
+                  return !value && parent?.mobileImage && parent?.stillImage
+                    ? { message: 'Add a still version for phones, or phones will see the animation even with reduced motion on.', level: 'warning' }
+                    : true
+                }),
+            },
+            {
               name: 'displayWidth',
               title: 'Display width',
               type: 'string',

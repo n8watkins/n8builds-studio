@@ -55,6 +55,14 @@ export const tweet = defineType({
       type: 'boolean',
       initialValue: false,
     }),
+    defineField({
+      name: 'autoplay',
+      title: 'Autoplay video, muted and looping',
+      description:
+        'If the post has a video or GIF, it starts by itself when the reader scrolls to it, without sound, and repeats. Readers can unmute or pause it. Does nothing for photos, or when "Hide photos and video" is on.',
+      type: 'boolean',
+      initialValue: false,
+    }),
   ],
   preview: {
     select: { url: 'url', caption: 'caption', variant: 'variant' },
